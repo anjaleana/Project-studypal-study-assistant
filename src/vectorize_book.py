@@ -12,7 +12,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 # import chroma db to store vector in database
 from langchain_chroma import Chroma
 
-load_dotenv
+load_dotenv()
 CLASS_SUBJECT_NAME = os.getenv('CLASS_SUBJECT_NAME')
 DEVICE = os.getenv('DEVICE','CPU') #Default to 'cpu' if not set
 working_dir = os.path.dirname(os.path.abspath(__file__))

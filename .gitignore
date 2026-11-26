@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#vector stores
+
+chapters_vector_db
+vector_db

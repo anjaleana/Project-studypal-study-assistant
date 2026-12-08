@@ -12,3 +12,13 @@ transformers==4.56.0
 sentence-transformers==5.1.0
 youtube-search-python==1.6.6
 httpx==0.27.2
+
+# Langfuse
+langfuse==3.3.4
+
+# OpenTelemetry dependencies
+opentelemetry-api==1.36.0
+opentelemetry-sdk==1.36.0
+opentelemetry-proto==1.36.0
+opentelemetry-exporter-otlp-proto-common==1.36.0
+opentelemetry-exporter-otlp-proto-http==1.36.0

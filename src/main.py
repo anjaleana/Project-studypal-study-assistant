@@ -11,7 +11,7 @@ from langchain.memory import ConversationBufferMemory
 #ConversationBufferMemory is used to store complete conversation history(question and answer) so that 
 # LLM can use history to understand the context of current question
 
-from chatbot_utility import get_chapter_list
+from chatbot_utility import(get_chapter_list,get_langfuse_handler,langfuse_client)
 from get_yt_video import get_yt_video_link
 
 # Load Environment Variable
@@ -108,9 +108,21 @@ if user_input:
         st.markdown(user_input)
 
     with st.chat_message("assistant"):
-        response = st.session_state.chat_chain({"question": user_input})
+        #response = st.session_state.chat_chain({"question": user_input})
+        # st.markdown(response['answer'])
+
+        # create langfuse callback handler for this RAG request
+        langfuse_handler = get_langfuse_handler()
+
+        #Execute the RAG  chain using langfuse tracing
+        response = st.session_state.chat_chain.invoke({"question":user_input},config={"callbacks":[langfuse_handler]})
+
+        
+        # Display answer
         st.markdown(response['answer'])
 
+        # Flush traces for development/testing
+        langfuse_client.flush()
         search_query = ', '.join([item["content"] for item in st.session_state.chat_history if item["role"] == "user"])
 
         video_titles, video_links = get_yt_video_link(search_query)

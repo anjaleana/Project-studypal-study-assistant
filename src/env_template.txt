@@ -1,2 +1,5 @@
 GROQ_API_KEY=your_groq_api_key
 CLASS_SUBJECT_NAME=class_12/biology
+LANGFUSE_SECRET_KEY="langfuse-secret-key"
+LANGFUSE_PUBLIC_KEY="langfuse-pk-key"
+LANGFUSE_BASE_URL="langfuse-url"
